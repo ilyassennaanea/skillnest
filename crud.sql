@@ -25,7 +25,7 @@ WHERE titre = 'HTML et CSS';
 
 UPDATE courses
 SET nombre_inscrits = nombre_inscrits + 1
-WHERE titre = 'HTML et CSS'
+WHERE titre = 'HTML et CSS';
 
 
 SELECT * FROM courses

@@ -1,4 +1,3 @@
-
 DROP DATABASE IF EXISTS skillnest;
 
 CREATE DATABASE skillnest;
@@ -34,4 +33,24 @@ CREATE TABLE courses (
         REFERENCES categories(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE
+);
+
+CREATE TABLE student (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50) NOT NULL,
+    age INT NOT NULL,
+    course_id INT NOT NULL  ,
+    FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+);
+
+CREATE TABLE inscription (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    course_id INT NOT NULL,
+     etat_cour enum('en cours','termine') default 'en cours'  ,
+    FOREIGN KEY (student_id)
+        REFERENCES student(id),
+    FOREIGN KEY (course_id)
+        REFERENCES courses(id)
 );
